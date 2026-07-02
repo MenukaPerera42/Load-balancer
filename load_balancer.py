@@ -40,10 +40,10 @@ def handle_client_connection(client_conn, client_addr):
         msg_str = client_data.decode('utf-8').upper()
         
         if "VIP" in msg_str:
-            print(f"💎 VIP User detected at {client_addr}! No waiting.")
+            print(f" VIP User detected at {client_addr}! No waiting.")
             # No delay for VIPs
         else:
-            print(f"👤 Normal User at {client_addr}. Please wait 20 seconds...")
+            print(f" Normal User at {client_addr}. Please wait 20 seconds...")
             time.sleep(20) # Simulated delay for normal users
         # ----------------------------
 
@@ -77,7 +77,7 @@ def start_load_balancer():
     lb_socket.bind((LB_HOST, LB_PORT))
     lb_socket.listen()
     
-    print(f"⚖️  Multithreaded Load Balancer running on {LB_HOST}:{LB_PORT}")
+    print(f"  Multithreaded Load Balancer running on {LB_HOST}:{LB_PORT}")
 
     while True:
         # Accept a new connection
